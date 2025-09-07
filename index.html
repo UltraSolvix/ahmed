@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Digital Card</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to top left, purple 0%, blue 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-size: 300% 300%;
+      animation: bgAnimation 10s ease infinite;
+      flex-direction: column;
+    }
+
+    @keyframes bgAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      backdrop-filter: blur(12px);
+      background: rgba(30, 0, 40, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      max-width: 420px;
+      width: 90%;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+      text-align: center;
+      color: #fff;
+      margin-bottom: 25px;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card img.profile {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid #9d4edd;
+      box-shadow: 0 0 15px #9d4edd88;
+    }
+
+    .card img.qr {
+      width: 180px;
+      height: 180px;
+      margin: 15px 0;
+      border-radius: 15px;
+      border: 2px solid aqua;
+    }
+
+    .card h1 {
+      font-size: 24px;
+      margin: 10px 0 5px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #d0d0d0;
+      margin-bottom: 20px;
+    }
+
+    /* الأزرار */
+    .links a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 12px;
+      font-size: 18px;
+      transition: 0.3s;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      border: 2px solid aqua;
+    }
+
+    .links a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 1px aqua, 0 0 5px aqua, 0 0 3px aqua;
+    }
+
+    .links a i {
+      margin-right: 8px;
+      color: aqua;
+      text-shadow: 0 0 10px aqua, 0 0 20px aqua;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #ddd;
+    }
+
+    /* Honor Board Popup */
+    .honor-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      color: #fff;
+      opacity: 1;
+      transition: opacity 1.5s ease;
+    }
+
+    .honor-popup.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .honor-content {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 40px blue, 0 0 80px purple;
+      animation: fadeIn 2s ease-in-out;
+      max-width: 600px;
+      width: 90%;
+    }
+
+    .honor-content h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 15px #000;
+    }
+
+    .person {
+      margin: 15px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .person span {
+      display: block;
+      font-size: 14px;
+      font-weight: normal;
+      color: #f0f0f0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Honor Board Popup -->
+  <div class="honor-popup" id="honorPopup">
+    <div class="honor-content">
+      <h2>Honor Board</h2>
+      <div class="person">
+        Ahmed Waleed
+        <span>Co-Founder & Investor & CFO</span>
+      </div>
+      <div class="person">
+        Mohammed Rabea
+        <span>Founder & CEO</span>
+      </div>
+      <p style="margin-top:20px; font-size:13px; opacity:0.8;">(Click anywhere to continue...)</p>
+    </div>
+  </div>
+
+  <!-- الكارت -->
+  <div class="card" id="mainCard">
+    <img src="ahmedwaleed.jpg" alt="Your Photo" class="profile">
+    <h1>Ahmed bk Waleed</h1>
+    <p>All my accounts in one place</p>
+
+    <!-- عرض QR Code -->
+    
+
+    <div class="links">
+      <a href="https://wa.me/201044372797" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://instagram.com/ahmedwaleed9955" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://facebook.com/Ahmed Waleed" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://t.me/@Ahmedbkwaleed" target="_blank"><i class="fab fa-telegram"></i></a>
+      <a href="tel:+201044372797"><i class="fas fa-phone"></i></a>
+
+      <!-- زر تنزيل QR -->
+      <a href="index.png" download="MohammedRabea_QR.png">
+        <i class="fas fa-download"></i>  </a>
+    </div>
+
+    <footer>
+      Made with 💜 by Mohammed
+    </footer>
+  </div>
+
+  <script>
+    const popup = document.getElementById("honorPopup");
+    const card = document.getElementById("mainCard");
+
+    function closePopup() {
+      popup.classList.add("hide");
+      setTimeout(() => {
+        popup.style.display = "none";
+        card.classList.add("show");
+      }, 1200);
+    }
+
+    popup.addEventListener("click", closePopup);
+    setTimeout(closePopup, 4000);
+  </script>
+</body>
+</html>
