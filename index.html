@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Digital Card</title>
+  <title>Ahmed Saeed Digital Card</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
   <style>
     body {
       margin: 0;
@@ -49,21 +52,13 @@
       transform: translateY(0);
     }
 
-    .card img.profile {
+    .card img {
       width: 120px;
       height: 120px;
       border-radius: 50%;
       margin-bottom: 15px;
       border: 3px solid #9d4edd;
       box-shadow: 0 0 15px #9d4edd88;
-    }
-
-    .card img.qr {
-      width: 180px;
-      height: 180px;
-      margin: 15px 0;
-      border-radius: 15px;
-      border: 2px solid aqua;
     }
 
     .card h1 {
@@ -78,7 +73,6 @@
       margin-bottom: 20px;
     }
 
-    /* الأزرار */
     .links a {
       display: flex;
       justify-content: center;
@@ -88,21 +82,37 @@
       padding: 14px;
       margin: 10px 0;
       border-radius: 12px;
-      font-size: 18px;
+      font-size: 20px;
       transition: 0.3s;
       background: linear-gradient(135deg, #6a11cb, #2575fc);
-      border: 2px solid aqua;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
 
     .links a:hover {
       transform: scale(1.05);
-      box-shadow: 0 0 1px aqua, 0 0 5px aqua, 0 0 3px aqua;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
     }
 
-    .links a i {
+    .links i {
       margin-right: 8px;
-      color: aqua;
-      text-shadow: 0 0 10px aqua, 0 0 20px aqua;
+    }
+
+    .download-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .download-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
     }
 
     footer {
@@ -175,41 +185,38 @@
   <div class="honor-popup" id="honorPopup">
     <div class="honor-content">
       <h2>Honor Board</h2>
-      <div class="person">
-        Ahmed Waleed
-        <span>Co-Founder & Investor & CFO</span>
-      </div>
+
       <div class="person">
         Mohammed Rabea
         <span>Founder & CEO</span>
       </div>
-      <p style="margin-top:20px; font-size:13px; opacity:0.8;">(Click anywhere to continue...)</p>
+
+      <div class="person">
+        Ahmed Waleed
+        <span>Co-Founder, Investor & CFO</span>
+      </div>
     </div>
   </div>
 
-  <!-- الكارت -->
   <div class="card" id="mainCard">
-    <img src="ahmedwaleed.jpg" alt="Your Photo" class="profile">
-    <h1>Ahmed bk Waleed</h1>
-    <p>All my accounts in one place</p>
-
-    <!-- عرض QR Code -->
+    <img src="ahmed.png" alt="Ahmed Saeed Photo">
+    <h1>Ahmed Saeed</h1>
+    <p>ظابط صف في القوات المسلحة</p>
     
-
     <div class="links">
-      <a href="https://wa.me/201044372797" target="_blank"><i class="fab fa-whatsapp"></i></a>
-      <a href="https://instagram.com/ahmedwaleed9955" target="_blank"><i class="fab fa-instagram"></i></a>
-      <a href="https://facebook.com/Ahmed Waleed" target="_blank"><i class="fab fa-facebook"></i></a>
-      <a href="https://t.me/@Ahmedbkwaleed" target="_blank"><i class="fab fa-telegram"></i></a>
-      <a href="tel:+201044372797"><i class="fas fa-phone"></i></a>
-
-      <!-- زر تنزيل QR -->
-      <a href="index.png" download="MohammedRabea_QR.png">
-        <i class="fas fa-download"></i>  </a>
+      <a href="https://wa.me/201029200276" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://t.me/username" target="_blank"><i class="fab fa-telegram"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=100009144402853" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://instagram.com/username" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="tel:+201029200276"><i class="fas fa-phone"></i></a>
     </div>
 
+    <!-- مكان توليد الكود QR -->
+    <div id="qrcode" style="display:none;"></div>
+    <a class="download-btn" id="downloadQR">Download QR & Link</a>
+    
     <footer>
-      Made with 💜 by Mohammed
+      Designed with care, beauty, and excellence for Ahmed 💜
     </footer>
   </div>
 
@@ -227,6 +234,34 @@
 
     popup.addEventListener("click", closePopup);
     setTimeout(closePopup, 4000);
+
+    // QR Code generation
+    const pageUrl = "https://ultrasolvix.github.io/ahmed/"; // الرابط المطلوب
+    const qrContainer = document.getElementById("qrcode");
+    const qr = new QRCode(qrContainer, {
+      text: pageUrl,
+      width: 200,
+      height: 200,
+    });
+
+    document.getElementById("downloadQR").addEventListener("click", async function(e) {
+      e.preventDefault();
+
+      const qrImg = qrContainer.querySelector("img").src;
+
+      const zip = new JSZip();
+      // إضافة صورة QR
+      const imgData = await fetch(qrImg).then(res => res.blob());
+      zip.file("Ahmed_Saeed_QR.png", imgData);
+
+      // إضافة الرابط كنص
+      zip.file("Link.txt", pageUrl);
+
+      // إنشاء ملف ZIP
+      zip.generateAsync({type:"blob"}).then(function(content) {
+        saveAs(content, "Ahmed_Saeed_QR_and_Link.zip");
+      });
+    });
   </script>
 </body>
 </html>
